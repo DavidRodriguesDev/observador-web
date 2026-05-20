@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Solar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Campo estelar -->
+<div id="campo-estelar">
+  <canvas id="estrelas"></canvas>
+</div>
+
+<!-- Título -->
+<div id="titulo-app">
+  <h1>Sistema Solar</h1>
+  <span>Observatório Interativo</span>
+</div>
+
+<!-- App -->
+<div id="app">
+
+  <!-- Área do sistema solar -->
+  <div id="area-solar">
+
+    <div id="sistema-solar">
+      <div id="linha-central"></div>
+
+      <!-- Sol -->
+      <div id="sol-wrap" data-planeta="sol">
+        <div id="sol-corona"></div>
+        <svg id="sol-raios" viewBox="0 0 156 156" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(78,78)">
+            <line x1="0" y1="-72" x2="0" y2="-58" stroke="rgba(255,200,30,0.5)" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="0" y1="-72" x2="0" y2="-58" stroke="rgba(255,200,30,0.5)" stroke-width="2.2" stroke-linecap="round" transform="rotate(45)"/>
+            <line x1="0" y1="-72" x2="0" y2="-58" stroke="rgba(255,200,30,0.5)" stroke-width="2.2" stroke-linecap="round" transform="rotate(90)"/>
+            <line x1="0" y1="-72" x2="0" y2="-58" stroke="rgba(255,200,30,0.5)" stroke-width="2.2" stroke-linecap="round" transform="rotate(135)"/>
+            <line x1="0" y1="-72" x2="0" y2="-58" stroke="rgba(255,200,30,0.5)" stroke-width="2.2" stroke-linecap="round" transform="rotate(180)"/>
+            <line x1="0" y1="-72" x2="0" y2="-58" stroke="rgba(255,200,30,0.5)" stroke-width="2.2" stroke-linecap="round" transform="rotate(225)"/>
+            <line x1="0" y1="-72" x2="0" y2="-58" stroke="rgba(255,200,30,0.5)" stroke-width="2.2" stroke-linecap="round" transform="rotate(270)"/>
+            <line x1="0" y1="-72" x2="0" y2="-58" stroke="rgba(255,200,30,0.5)" stroke-width="2.2" stroke-linecap="round" transform="rotate(315)"/>
+            <line x1="0" y1="-78" x2="0" y2="-66" stroke="rgba(255,180,0,0.3)" stroke-width="1.2" stroke-linecap="round" transform="rotate(22.5)"/>
+            <line x1="0" y1="-78" x2="0" y2="-66" stroke="rgba(255,180,0,0.3)" stroke-width="1.2" stroke-linecap="round" transform="rotate(67.5)"/>
+            <line x1="0" y1="-78" x2="0" y2="-66" stroke="rgba(255,180,0,0.3)" stroke-width="1.2" stroke-linecap="round" transform="rotate(112.5)"/>
+            <line x1="0" y1="-78" x2="0" y2="-66" stroke="rgba(255,180,0,0.3)" stroke-width="1.2" stroke-linecap="round" transform="rotate(157.5)"/>
+            <line x1="0" y1="-78" x2="0" y2="-66" stroke="rgba(255,180,0,0.3)" stroke-width="1.2" stroke-linecap="round" transform="rotate(202.5)"/>
+            <line x1="0" y1="-78" x2="0" y2="-66" stroke="rgba(255,180,0,0.3)" stroke-width="1.2" stroke-linecap="round" transform="rotate(247.5)"/>
+            <line x1="0" y1="-78" x2="0" y2="-66" stroke="rgba(255,180,0,0.3)" stroke-width="1.2" stroke-linecap="round" transform="rotate(292.5)"/>
+            <line x1="0" y1="-78" x2="0" y2="-66" stroke="rgba(255,180,0,0.3)" stroke-width="1.2" stroke-linecap="round" transform="rotate(337.5)"/>
+          </g>
+        </svg>
+        <div id="sol" data-planeta="sol">
+          <img src="img/sol.png" alt="Sol" draggable="false"
+               onerror="this.style.display='none'">
+        </div>
+        <div class="sol-label">Sol</div>
+      </div>
+
+      <!-- Planetas gerados pelo JS -->
+      <div id="container-planetas"></div>
+    </div>
+
+    <!-- Controles -->
+    <div id="controles">
+      <button id="btn-pausa" title="Pausar / Retomar">
+        <svg id="icone-pausa" width="13" height="13" viewBox="0 0 14 14" fill="none">
+          <rect x="2" y="1" width="4" height="12" rx="1" fill="currentColor"/>
+          <rect x="8" y="1" width="4" height="12" rx="1" fill="currentColor"/>
+        </svg>
+        <svg id="icone-play" width="13" height="13" viewBox="0 0 14 14" fill="none" style="display:none">
+          <path d="M3 1.5l9 5.5-9 5.5V1.5z" fill="currentColor"/>
+        </svg>
+      </button>
+      <div class="divisor"></div>
+      <span class="ctrl-label">Vel.</span>
+      <input type="range" id="velocidade" min="1" max="10" value="3" step="1">
+      <span class="ctrl-label" id="label-velocidade">1×</span>
+      <div class="divisor"></div>
+      <select id="selecionar-planeta" title="Navegar para planeta">
+        <option value="">— Planeta —</option>
+        <option value="sol">☀ Sol</option>
+        <option value="mercurio">● Mercúrio</option>
+        <option value="venus">● Vênus</option>
+        <option value="terra">● Terra</option>
+        <option value="marte">● Marte</option>
+        <option value="jupiter">● Júpiter</option>
+        <option value="saturno">● Saturno</option>
+      </select>
+    </div>
+
+  </div><!-- /area-solar -->
+
+  <!-- Painel lateral -->
+  <div id="painel">
+    <div id="painel-cabecalho">
+      <button id="btn-fechar" title="Fechar">✕</button>
+      <div id="icone-wrap">
+        <div id="icone-halo"></div>
+        <canvas id="icone-planeta" width="64" height="64"></canvas>
+      </div>
+      <div id="nome-planeta">—</div>
+      <div id="subtitulo-planeta">Sistema Solar</div>
+    </div>
+
+    <div id="painel-conteudo">
+      <div class="grade-stats" id="grade-stats">
+        <div class="cartao-stat">
+          <div class="stat-rotulo">Distância</div>
+          <div class="stat-valor" id="stat-dist">—</div>
+        </div>
+        <div class="cartao-stat">
+          <div class="stat-rotulo">Diâmetro</div>
+          <div class="stat-valor" id="stat-diam">—</div>
+        </div>
+        <div class="cartao-stat">
+          <div class="stat-rotulo">Período orbital</div>
+          <div class="stat-valor" id="stat-periodo">—</div>
+        </div>
+        <div class="cartao-stat">
+          <div class="stat-rotulo">Temperatura</div>
+          <div class="stat-valor" id="stat-temp">—</div>
+        </div>
+      </div>
+
+      <div class="secao-info">
+        <div class="secao-titulo">Sobre</div>
+        <div id="descricao-planeta"></div>
+      </div>
+
+      <div class="secao-info">
+        <div class="secao-titulo">Curiosidades</div>
+        <div id="curiosidades-planeta"></div>
+      </div>
+    </div>
+
+    <div id="painel-rodape">
+      <button id="btn-pular" disabled>▶ Pular Animação</button>
+    </div>
+  </div><!-- /painel -->
+
+</div><!-- /app -->
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
